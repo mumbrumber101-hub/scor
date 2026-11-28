@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Scorner's Seat | R.A. Lafferty</title>
+  <style>
+    html, body, iframe { display: block; width: 100%; height: 100%; margin: 0; border: 0; }
+  </style>
+  <template id="blog-link-styles"><style media="screen">
+html[data-blog-links="teal"] .scene-content .xref a[href] {
+    color: #43777B;
+    text-decoration: none;
+}
+</style></template>
+</head>
+<body>
+  <noscript><a href="./index.html">Open Scorner's Seat | R.A. Lafferty</a></noscript>
+  <script>
+    const applicationURL = new URL("./index.html", location.href);
+    applicationURL.search = location.search;
+    applicationURL.searchParams.delete("blogLinks");
+    applicationURL.hash = location.hash;
+
+    if (new URLSearchParams(location.search).get("blogLinks") === "teal") {
+      const frame = document.createElement("iframe");
+      frame.title = document.title;
+      frame.allow = "autoplay; fullscreen";
+      frame.allowFullscreen = true;
+      frame.addEventListener("load", () => {
+        const styles = document.getElementById("blog-link-styles").content.cloneNode(true);
+        if (frame.contentDocument) {
+          frame.contentDocument.documentElement.dataset.blogLinks = "teal";
+          frame.contentDocument.head.append(styles);
+        }
+      });
+      window.addEventListener("hashchange", () => {
+        if (frame.contentWindow && frame.contentDocument) {
+          frame.contentWindow.location.hash = location.hash;
+        }
+      });
+      frame.src = applicationURL.href;
+      document.body.append(frame);
+    } else {
+      location.replace(applicationURL.href);
+    }
+  </script>
+</body>
+</html>
